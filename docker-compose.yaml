@@ -1,0 +1,34 @@
+services:
+  webapp:
+    build: ./app
+    image: webapp:latest
+    container_name: webapp-container
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis-container
+      - REDIS_PORT=6379
+    networks:
+      - app-net
+    restart: unless-stopped
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis-container
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - app-net
+    restart: unless-stopped
+
+networks:
+  app-net:
+    driver: bridge
+
+volumes:
+  redis-data:
