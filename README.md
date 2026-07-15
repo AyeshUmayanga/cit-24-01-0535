@@ -1,4 +1,4 @@
-# CCS3308 - Assignment 1: Dockerized Web App (Flask + Redis)
+# CCS3308 - Assignment 1: Dockerized Web App 
 
 ## Application Description
 A simple visit-counter web application made of two independent services:
